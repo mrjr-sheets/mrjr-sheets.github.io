@@ -53,7 +53,7 @@ details p{margin:10px 0 0}
 <div>
 <h1>Quanto dá pra investir hoje sem faltar pra fatura?</h1>
 <p class="lead">A Do Salário ao Aporte 2027 conta as faturas, as parcelas e as contas até o próximo salário. Depois mostra quanto você pode separar hoje.</p>
-<a class="buy" href="https://pay.kiwify.com.br/eaRGf2h">Comprar a planilha por R$ 19,90</a>
+<a class="buy" data-clique="comprar-topo" href="https://pay.kiwify.com.br/eaRGf2h">Comprar a planilha por R$ 19,90</a>
 <p class="small">Google Sheets e Excel. Pagamento único por Pix ou cartão. Preço válido até 05/01/2027; depois, R$ 29,90.</p>
 </div>
 <figure><img src="meu-mes.png" width="321" height="437" alt="Aba Meu mês: R$ 3.200 na conta, R$ 1.100 em faturas, R$ 900 em outras saídas e mínimo de R$ 500. Resultado: R$ 700 para investir hoje."><figcaption>Tela real da planilha, com dados fictícios.</figcaption></figure>
@@ -100,8 +100,22 @@ details p{margin:10px 0 0}
 </main>
 <footer class="end"><div class="wrap" style="padding-top:60px;padding-bottom:60px">
 <h2>Faça a conta antes do próximo aporte</h2>
-<a class="buy" href="https://pay.kiwify.com.br/eaRGf2h">Comprar a planilha por R$ 19,90</a>
-<p class="small">Preço válido até 05/01/2027. Vendido por MrJr.Sheets, com pagamento pela Kiwify.</p>
+<a class="buy" data-clique="comprar-rodape" href="https://pay.kiwify.com.br/eaRGf2h">Comprar a planilha por R$ 19,90</a>
+<p class="small">Preço válido até 05/01/2027. Vendido por MrJr.Sheets, com pagamento pela Kiwify. Esta página conta visitas de forma anônima, sem cookies.</p>
 </div></footer>
+<script>
+// Conta visitas e cliques no botão, sem cookies. Nenhum valor digitado é enviado.
+(function () {
+  try { if (location.hash === '#nao-contar') localStorage.setItem('skipgc', 't'); if (localStorage.getItem('skipgc') === 't') return; } catch (e) {}
+  if (location.hostname !== 'mrjr-sheets.github.io' || navigator.webdriver || !navigator.sendBeacon) return;
+  function count(path, event) {
+    var q = new URLSearchParams({ p: path, t: event ? path : document.title, r: event ? '' : document.referrer, q: event ? '' : location.search, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (event) q.set('e', 'true');
+    navigator.sendBeacon('https://mrjr-sheets.goatcounter.com/count?' + q);
+  }
+  count(location.pathname.replace(/index\.html$/, ''), false);
+  document.querySelectorAll('[data-clique]').forEach(function (a) { a.addEventListener('click', function () { count(a.dataset.clique, true); }); });
+})();
+</script>
 </body>
 </html>
