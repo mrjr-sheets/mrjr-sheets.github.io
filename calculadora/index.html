@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://mrjr-sheets.goatcounter.com; base-uri 'none'; form-action 'none'">
+<title>Quanto dá pra investir hoje? Calculadora grátis | MrJr.Sheets</title>
+<meta name="description" content="Calculadora grátis: desconte faturas, contas e o mínimo que quer manter na conta e veja quanto dá pra investir hoje. Sem cadastro.">
+<meta property="og:title" content="Quanto dá pra investir hoje?">
+<meta property="og:description" content="Desconte faturas, contas e o mínimo da conta e veja quanto sobra. Grátis e sem cadastro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrjr-sheets.github.io/calculadora/">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://mrjr-sheets.github.io/calculadora/">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#17352e;--green:#336a5f;--mint:#e8f3ef;--paper:#fff;--muted:#53665f;--line:#cfddd7;--edge:#6f867e;--error:#a32a1c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,5.4vw,3.8rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:20px}
+p{margin:0 0 16px;max-width:62ch}
+.hero{background:var(--mint);padding:56px 0 48px}
+.hero p{font-size:1.2rem;margin:20px 0 0}
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.grid>*{min-width:0}
+.note{border-left:4px solid #d08a1d;padding:2px 0 2px 14px;font-size:.95rem;margin-bottom:24px}
+.field{margin-bottom:22px}
+label{display:block;font-weight:600;line-height:1.35;margin-bottom:6px}
+label span{font-weight:400;color:var(--muted)}
+.money{display:flex;align-items:center;border:1px solid var(--edge);border-radius:6px;background:#fff}
+.money>span{padding-left:14px;color:var(--muted)}
+.money:focus-within{outline:3px solid #d08a1d;outline-offset:2px}
+.money.bad{border-color:var(--error)}
+input{flex:1;min-width:0;width:100%;border:0;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;padding:11px 14px 11px 8px;outline:0}
+.hint{font-size:.9rem;line-height:1.45;color:var(--muted);margin:6px 0 0}
+.error{font-size:.95rem;line-height:1.45;font-weight:600;color:var(--error);margin:6px 0 0}
+button,.buy{display:inline-block;font:inherit;font-weight:600;padding:14px 26px;border-radius:6px;cursor:pointer;text-decoration:none}
+button{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+button:hover{background:var(--mint)}
+.buy{background:var(--ink);color:#fff}
+.buy:hover{background:var(--green)}
+button:focus-visible,.buy:focus-visible{outline:3px solid #d08a1d;outline-offset:3px}
+.result{background:var(--mint);border-radius:6px;padding:28px;position:sticky;top:24px}
+.result h2{font-size:1.35rem;margin:0}
+.big{font-size:3.2rem;font-weight:700;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+.big.m{font-size:2.1rem}
+.big.l{font-size:1.45rem}
+.steps{border-collapse:collapse;width:100%;margin-top:22px;font-size:1rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.steps th,.steps td{padding:10px 0;border-top:1px solid #bccfc7;font-weight:400;text-align:left;vertical-align:top}
+.steps td{text-align:right;white-space:nowrap;padding-left:12px}
+.steps tfoot th,.steps tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+caption{text-align:left;font-weight:600;padding-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.share-status{margin:12px 0 0;min-height:1.6em;overflow-wrap:anywhere}
+.end{background:var(--ink);color:#fff;padding:36px 0;font-size:.95rem}
+.end p:last-child{margin:0}
+@media(max-width:760px){.hero{padding:36px 0 32px}.hero p{font-size:1.1rem;margin-top:16px}section{padding:36px 0}.grid{grid-template-columns:1fr;gap:32px}.result{position:static;padding:22px 18px}.big{font-size:2.7rem}.big.m{font-size:1.8rem}.big.l{font-size:1.2rem}}
+@media(max-width:350px){.steps{font-size:.84rem}.result{padding:20px 14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Quanto dá pra investir hoje?</h1>
+<p>Tire do saldo o que já tem destino até o próximo salário. O que sobrar é o que dá pra investir.</p>
+</div></header>
+
+<main>
+<section aria-label="Calculadora"><div class="wrap grid">
+<form id="form" autocomplete="off" novalidate>
+<noscript><p class="note">Para fazer a conta, ative o JavaScript no navegador. Os números abaixo são só um exemplo.</p></noscript>
+<p class="note" id="example">Estes valores são fictícios, só de exemplo. Troque pelos seus.</p>
+
+<div class="field">
+<label for="saldo">Saldo na conta hoje</label>
+<div class="money"><span aria-hidden="true">R$</span><input id="saldo" type="text" inputmode="decimal" autocomplete="off" value="3.200" aria-describedby="saldo-e"></div>
+<p class="error" id="saldo-e" hidden></p>
+</div>
+<div class="field">
+<label for="faturas">Faturas de cartão a pagar até o próximo salário</label>
+<div class="money"><span aria-hidden="true">R$</span><input id="faturas" type="text" inputmode="decimal" autocomplete="off" value="1.100" aria-describedby="faturas-e"></div>
+<p class="error" id="faturas-e" hidden></p>
+</div>
+<div class="field">
+<label for="contas">Contas previstas até o próximo salário</label>
+<div class="money"><span aria-hidden="true">R$</span><input id="contas" type="text" inputmode="decimal" autocomplete="off" value="900" aria-describedby="contas-h contas-e"></div>
+<p class="hint" id="contas-h">Aluguel, luz, mercado. O que já está na fatura não entra aqui.</p>
+<p class="error" id="contas-e" hidden></p>
+</div>
+<div class="field">
+<label for="minimo">Mínimo que você quer manter na conta</label>
+<div class="money"><span aria-hidden="true">R$</span><input id="minimo" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="minimo-e"></div>
+<p class="error" id="minimo-e" hidden></p>
+</div>
+<div class="field">
+<label for="anuais">Despesas anuais previsíveis <span>(opcional)</span></label>
+<div class="money"><span aria-hidden="true">R$</span><input id="anuais" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="anuais-h anuais-e"></div>
+<p class="hint" id="anuais-h">Some IPVA, seguro e matrícula do ano inteiro. A conta separa um mês: o total dividido por 12.</p>
+<p class="error" id="anuais-e" hidden></p>
+</div>
+<button type="button" id="clear">Limpar tudo</button>
+</form>
+
+<div class="result">
+<h2 id="title">Hoje dá pra investir</h2>
+<p class="big" id="big">R$&nbsp;700,00</p>
+<p id="message">É o que sobra depois de separar tudo o que você informou.</p>
+<table class="steps">
+<caption>Como chegamos nesse valor</caption>
+<tbody>
+<tr><th scope="row">Saldo na conta</th><td id="r-saldo">R$&nbsp;3.200,00</td></tr>
+<tr><th scope="row">Faturas de cartão</th><td id="r-faturas">−&nbsp;R$&nbsp;1.100,00</td></tr>
+<tr><th scope="row">Contas previstas</th><td id="r-contas">−&nbsp;R$&nbsp;900,00</td></tr>
+<tr><th scope="row">Mínimo na conta</th><td id="r-minimo">−&nbsp;R$&nbsp;500,00</td></tr>
+<tr><th scope="row">Um mês das despesas anuais</th><td id="r-anuais">R$&nbsp;0,00</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Resultado</th><td id="r-total">R$&nbsp;700,00</td></tr></tfoot>
+</table>
+<p class="sr" id="live" role="status"></p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Amanhã a conta muda</h2>
+<p>Esta calculadora responde por hoje. A planilha Do Salário ao Aporte 2027 continua a conta nos outros dias, com vários cartões, compras parceladas e gastos com data marcada. Você registra os lançamentos e ela recalcula quanto dá pra investir.</p>
+<a class="buy" data-clique="calculadora-planilha" href="https://mrjr-sheets.github.io/?ref=calculadora">Conhecer a planilha</a>
+</div></section>
+
+<section><div class="wrap">
+<h2>Mande para quem também faz essa conta</h2>
+<p>O link abre a calculadora com os valores de exemplo. Os seus números não vão junto.</p>
+<button type="button" id="share">Compartilhar a calculadora</button>
+<p class="share-status" id="share-status" role="status"></p>
+</div></section>
+</main>
+
+<footer class="end"><div class="wrap">
+<p>Os valores que você digita não saem do seu aparelho e não ficam salvos. A página só conta visitas, de forma anônima e sem cookies.</p>
+<p>Ferramenta educativa da MrJr.Sheets. Não é recomendação de investimento.</p>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var URL_PAGE = 'https://mrjr-sheets.github.io/calculadora/';
+  var FIELDS = ['saldo', 'faturas', 'contas', 'minimo', 'anuais'];
+  var MAX_DIGITS = 9;
+  var $ = function (id) { return document.getElementById(id); };
+  var example = {};   // campos que ainda mostram o valor de exemplo
+  var timer;
+
+  // Texto -> centavos inteiros. Devolve {cents} ou {error}.
+  function parse(text, allowNegative) {
+    var s = text.replace(/\s/g, '').replace(/[−–]/g, '-');
+    var m = /^(-?)(?:R\$)?(-?)(.*)$/i.exec(s);
+    var negative = m[1] || m[2];
+    var n = m[3];
+    if (m[1] && m[2]) return { error: 'format' };
+    if (n === '') return negative ? { error: 'format' } : { cents: 0 };
+    var whole, dec, p;
+    if ((p = /^([1-9]\d{0,2}(?:\.\d{3})+|\d+)(?:,(\d{0,2}))?$/.exec(n))) {
+      whole = p[1].replace(/\./g, ''); dec = p[2] || '';        // 1.234,56 | 1234,56 | 1.234
+    } else if ((p = /^(\d+)\.(\d{0,2})$/.exec(n))) {
+      whole = p[1]; dec = p[2];                                 // 1234.56 (teclado com ponto)
+    } else if ((p = /^,(\d{1,2})$/.exec(n))) {
+      whole = '0'; dec = p[1];                                  // ,50
+    } else {
+      return { error: 'format' };
+    }
+    whole = whole.replace(/^0+(?=\d)/, '');
+    if (whole.length > MAX_DIGITS) return { error: 'big' };
+    var cents = Number(whole) * 100 + Number((dec + '00').slice(0, 2));
+    if (negative && cents) {
+      if (!allowNegative) return { error: 'negative' };
+      cents = -cents;
+    }
+    return { cents: cents };
+  }
+
+  var ERRORS = {
+    format: 'Não entendi este valor. Escreva assim: 1.234,56',
+    negative: 'Escreva sem o sinal de menos. A conta já desconta este valor.',
+    big: 'Valor grande demais. O limite é R$ 999.999.999,99.'
+  };
+
+  function money(cents) {
+    var a = Math.abs(cents);
+    var whole = String(Math.floor(a / 100)).replace(/\B(?=(\d{3})+$)/g, '.');
+    return (cents < 0 ? '−\u00a0' : '') + 'R$\u00a0' + whole + ',' + ('0' + a % 100).slice(-2);
+  }
+
+  function update() {
+    var v = {}, bad = 0;
+    FIELDS.forEach(function (id) {
+      var r = parse($(id).value, id === 'saldo');
+      var e = $(id + '-e');
+      var text = r.error ? ERRORS[r.error] : '';
+      if (r.error) { bad++; $(id).setAttribute('aria-invalid', 'true'); }
+      else { v[id] = r.cents; $(id).removeAttribute('aria-invalid'); }
+      $(id).parentNode.classList.toggle('bad', !!r.error);
+      e.hidden = !r.error;
+      if (e.textContent !== text) e.textContent = text;
+    });
+    if ('anuais' in v) v.anuais = Math.round(v.anuais / 12);
+
+    FIELDS.forEach(function (id) {
+      $('r-' + id).textContent = !(id in v) ? 'corrigir'
+        : id === 'saldo' ? money(v[id]) : money(v[id] ? -v[id] : 0);
+    });
+
+    var title, message, big;
+    if (bad) {
+      title = 'Falta corrigir ' + (bad > 1 ? bad + ' campos' : 'um campo');
+      big = '—';
+      message = 'O resultado aparece quando todos os valores estiverem legíveis.';
+    } else {
+      var total = v.saldo - v.faturas - v.contas - v.minimo - v.anuais;
+      var empty = FIELDS.every(function (id) { return !$(id).value.trim(); });
+      big = money(total);
+      if (empty) {
+        title = 'Seu resultado aparece aqui';
+        message = 'Preencha os campos com os seus valores. O que ficar vazio conta como zero.';
+      } else if (total > 0) {
+        title = 'Hoje dá pra investir';
+        message = 'É o que sobra depois de separar tudo o que você informou.';
+      } else if (total === 0) {
+        title = 'Hoje não há folga para investir';
+        message = 'O saldo cobre exatamente o que você informou. Não falta nada, mas também não sobra.';
+      } else {
+        title = 'Hoje não há folga para investir';
+        message = 'Faltam ' + money(-total) + ' para cobrir tudo o que você informou' +
+          (v.minimo ? ', incluindo o mínimo na conta.' : '.');
+      }
+    }
+    $('title').textContent = title;
+    $('message').textContent = message;
+    $('big').textContent = big;
+    $('big').className = 'big' + (big.length > 17 ? ' l' : big.length > 12 ? ' m' : '');
+    $('r-total').textContent = big;
+
+    var left = FIELDS.filter(function (id) { return example[id]; }).length;
+    $('example').hidden = !left;
+    $('example').textContent = left === 4
+      ? 'Estes valores são fictícios, só de exemplo. Troque pelos seus.'
+      : 'Os campos que você ainda não mudou continuam com valores fictícios de exemplo.';
+
+    // Leitor de tela: anuncia só depois de uma pausa na digitação.
+    clearTimeout(timer);
+    timer = setTimeout(function () { $('live').textContent = title + ': ' + big + '. ' + message; }, 900);
+  }
+
+  FIELDS.forEach(function (id) {
+    var el = $(id);
+    el.value = el.defaultValue;
+    example[id] = el.value !== '';
+    el.addEventListener('focus', function () { if (example[id]) el.select(); });
+    el.addEventListener('input', function () { example[id] = false; update(); });
+  });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  $('clear').addEventListener('click', function () {
+    FIELDS.forEach(function (id) { $(id).value = ''; example[id] = false; });
+    update();
+    $('saldo').focus();
+  });
+
+  function showAddress() { $('share-status').textContent = 'Copie o endereço: ' + URL_PAGE; }
+  function copy() {
+    if (!navigator.clipboard) return showAddress();
+    navigator.clipboard.writeText(URL_PAGE).then(function () {
+      $('share-status').textContent = 'Link copiado.';
+    }, showAddress);
+  }
+  $('share').addEventListener('click', function () {
+    $('share-status').textContent = '';
+    if (!navigator.share) return copy();
+    navigator.share({ title: 'Quanto dá pra investir hoje?', url: URL_PAGE }).catch(function (e) {
+      if (e.name !== 'AbortError') copy();
+    });
+  });
+
+  update();
+})();
+</script>
+<script>
+// Conta visitas e cliques no botão, sem cookies. Nenhum valor digitado é enviado.
+(function () {
+  try { if (location.hash === '#nao-contar') localStorage.setItem('skipgc', 't'); if (localStorage.getItem('skipgc') === 't') return; } catch (e) {}
+  if (location.hostname !== 'mrjr-sheets.github.io' || navigator.webdriver || !navigator.sendBeacon) return;
+  function count(path, event) {
+    var q = new URLSearchParams({ p: path, t: event ? path : document.title, r: event ? '' : document.referrer, q: event ? '' : location.search, s: screen.width, rnd: Math.random().toString(36).slice(2, 7) });
+    if (event) q.set('e', 'true');
+    navigator.sendBeacon('https://mrjr-sheets.goatcounter.com/count?' + q);
+  }
+  count(location.pathname.replace(/index\.html$/, ''), false);
+  document.querySelectorAll('[data-clique]').forEach(function (a) { a.addEventListener('click', function () { count(a.dataset.clique, true); }); });
+})();
+</script>
+</body>
+</html>
